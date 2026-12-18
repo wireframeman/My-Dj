@@ -1,4 +1,4 @@
-const CACHE='mydj-shell-800',SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='mydj-shell-810',SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 const base=new URL(self.registration.scope);
 const shellURLs=new Set(SHELL.map(p=>new URL(p,base).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
